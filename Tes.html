@@ -152,7 +152,7 @@
       </form>
     </div>
   </div>
-  <script>
+    <script>
     const WA_NUMBER = "6285790774518";
     let catalog = [], lbPhotos = [], lbIdx = 0, lbCurrentId = null;
     const productsEl = document.getElementById("products");
@@ -160,9 +160,14 @@
     const categoryEl = document.getElementById("category");
     const countEl = document.getElementById("productCount");
 
+    // Memperbaiki link WA yang terpotong di baris 71 & 122
+    document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+      a.href = "https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent("Halo Jalu Mebel Blitar, saya ingin konsultasi produk.");
+    });
+
     function setCat(val) {
       categoryEl.value = val;
-      document.querySelectorAll(".cat-card").forEach(btn => btn.classList.toggle("active", btn.dataset.val === val));
+      document.querySelectorAll(".cat-card").forEach(b => b.classList.toggle("active", b.dataset.val === val));
       render();
     }
 
@@ -191,7 +196,7 @@
       const q = searchEl.value.toLowerCase().trim();
       const cat = categoryEl.value;
       const list = catalog.filter(p => (cat === "all" || p.category.includes(cat)) && (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
-      countEl.textContent = `Menampilkan ${list.length} produk`;
+      countEl.textContent = "Menampilkan " + list.length + " produk";
       productsEl.innerHTML = list.length ? list.map(p => `
         <article class="product">
           <div class="product-visual" onclick="openGallery(${p.id})">
@@ -235,14 +240,15 @@
     function openOrder(id) {
       const p = catalog.find(x => x.id === id);
       if (!p) return;
-      document.getElementById("orderProduct").value = `${p.name} (${p.price})`;
+      document.getElementById("orderProduct").value = p.name + " (" + p.price + ")";
       document.getElementById("orderModal").classList.add("open");
     }
 
     function askProduct(id) {
       const p = catalog.find(x => x.id === id);
       if (!p) return;
-      window.open(`https://wa.me{WA_NUMBER}?text=${encodeURIComponent(`Halo Jalu Mebel Blitar, saya ingin bertanya tentang *${p.name}* (${p.price}).`)}`, "_blank");
+      const teks = "Halo Jalu Mebel Blitar, saya ingin bertanya tentang *" + p.name + "* (" + p.price + ").";
+      window.location.href = "https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(teks);
     }
 
     document.getElementById("closeModal").onclick = () => document.getElementById("orderModal").classList.remove("open");
@@ -250,8 +256,8 @@
 
     document.getElementById("orderForm").onsubmit = e => {
       e.preventDefault();
-      const msg = `Halo Jalu Mebel Blitar, saya ingin memesan:\n*Produk:* ${document.getElementById("orderProduct").value}\n*Nama:* ${document.getElementById("orderName").value}\n*Catatan/Ukuran:* ${document.getElementById("orderNote").value || "-"}`;
-      window.open(`https://wa.me{WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      const teks = "Halo Jalu Mebel Blitar, saya ingin memesan:\n*Produk:* " + document.getElementById("orderProduct").value + "\n*Nama:* " + document.getElementById("orderName").value + "\n*Catatan/Ukuran:* " + (document.getElementById("orderNote").value || "-");
+      window.location.href = "https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(teks);
       document.getElementById("orderModal").classList.remove("open");
     };
 
