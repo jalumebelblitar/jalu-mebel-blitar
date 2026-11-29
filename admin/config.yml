@@ -27,6 +27,8 @@ collections:
                 widget: "list"
                 required: false
                 field: { label: "Foto", name: "photo", widget: "image" }
+              - { label: "Video Produk (MP4)", name: "video", widget: "file", required: false }
+                          
                 
               - { label: "Deskripsi Singkat", name: "desc", widget: "text" }
               
